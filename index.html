@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVELITE | Fullstack Architect Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root { --accent: #FF0000; }
+        body { background-color: #000; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .font-title { font-family: 'Syncopate', sans-serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+        }
+        .glass:hover { border-color: var(--accent); background: rgba(255, 0, 0, 0.02); }
+
+        .red-glow { box-shadow: 0 0 40px rgba(255, 0, 0, 0.15); }
+        .btn-red { background-color: var(--accent); transition: all 0.3s ease; }
+        .btn-red:hover { box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); transform: scale(1.05); }
+
+        /* Анимация бегущих цифр */
+        .stat-number { font-variant-numeric: tabular-nums; }
+        
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        @keyframes pulse-red {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .pulse { animation: pulse-red 2s infinite; }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header class="fixed w-full z-50 py-4 px-6 md:px-12 glass border-b border-white/5 flex justify-between items-center">
+        <div class="font-title text-xl tracking-tighter cursor-pointer" onclick="window.scrollTo(0,0)">
+            DEV<span class="text-[#FF0000]">ELITE</span>
+        </div>
+        <nav class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.3em] font-bold text-gray-400">
+            <a href="#home" class="hover:text-white transition">Главная</a>
+            <a href="#about" class="hover:text-white transition">Обо мне</a>
+            <a href="#skills" class="hover:text-white transition">Стек</a>
+            <a href="#pricing" class="hover:text-white transition">Прайс</a>
+        </nav>
+        <button onclick="toggleModal()" class="btn-red px-6 py-2 md:px-8 md:py-3 text-[10px] font-black uppercase tracking-widest">
+            Связяться
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center px-6 md:px-12 pt-20">
+        <div class="container mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <div class="flex items-center gap-2 mb-6 text-[#FF0000] text-[10px] font-bold tracking-[0.4em] uppercase">
+                    <span class="w-8 h-[1px] bg-[#FF0000]"></span> Доступен для проектов 2024
+                </div>
+                <h1 class="font-title text-5xl md:text-8xl leading-none mb-8 uppercase tracking-tighter">
+                    FULLSTACK<br><span class="text-[#FF0000] italic">ARCHITECT</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-lg mb-12 leading-relaxed font-light">
+                    Я превращаю данные в масштабируемые продукты. Специализируюсь на сложных Telegram-экосистемах, высоконагруженных сайтах и AI-интеграциях. Скорость разработки — мой главный приоритет.
+                </p>
+
+                <!-- Статистика с анимацией -->
+                <div class="grid grid-cols-3 gap-6 md:gap-12 border-t border-white/10 pt-10">
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold stat-number" data-target="98">0</div>
+                        <div class="text-[9px] text-gray-500 uppercase tracking-widest mt-1 uppercase">Точность кода %</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold stat-number" data-target="500">0</div>
+                        <div class="text-[9px] text-gray-500 uppercase tracking-widest mt-1 uppercase">Реализовано задач</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold stat-number" data-target="100">0</div>
+                        <div class="text-[9px] text-gray-500 uppercase tracking-widest mt-1 uppercase">Довольных клиентов %</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative" data-aos="zoom-in">
+                <div class="rounded-3xl overflow-hidden red-glow border border-white/10 relative group">
+                    <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&q=80&w=1200" class="w-full grayscale brightness-50 group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                </div>
+                <!-- Карточка Glassmorphism -->
+                <div class="absolute -bottom-6 -left-4 md:-left-10 glass p-6 md:p-8 rounded-2xl max-w-[300px] border border-white/20">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-10 h-10 bg-[#FF0000] rounded-xl flex items-center justify-center pulse">
+                            <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="font-bold text-sm">Actionable Intel</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400 uppercase leading-relaxed font-bold">Оптимизация бизнес-процессов с использованием AI и IoT технологий в реальном времени.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция ОБО МНЕ (Bento Grid) -->
+    <section id="about" class="py-32 px-6 md:px-12 bg-white/[0.01] border-y border-white/5">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6" data-aos="fade-up">
+                <div>
+                    <h2 class="font-title text-4xl md:text-6xl uppercase tracking-tighter">Инновации и <br><span class="text-[#FF0000] italic">Точность</span></h2>
+                </div>
+                <p class="max-w-md text-gray-500 text-[10px] uppercase tracking-[0.3em] font-black">Я объединяю машинное обучение и веб-технологии для создания будущего уже сегодня.</p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:h-[600px]">
+                <div class="md:col-span-2 glass rounded-3xl p-10 flex flex-col justify-end relative overflow-hidden group" data-aos="fade-up">
+                    <i data-lucide="cpu" class="absolute top-10 right-10 w-24 h-24 text-white/5 group-hover:text-[#FF0000]/20 transition-all"></i>
+                    <h3 class="text-3xl font-bold mb-4 uppercase">AI Solutions</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed uppercase">Разработка интеллектуальных систем, которые предугадывают потребности пользователей. Моделирование данных и внедрение нейросетей в бизнес-процессы.</p>
+                </div>
+                
+                <div class="glass rounded-3xl p-10 flex flex-col items-center justify-center text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-5xl font-black text-[#FF0000] mb-4">4/5</div>
+                    <p class="text-[10px] uppercase font-bold tracking-widest">Доверие мировых <br>компаний</p>
+                </div>
+
+                <div class="glass rounded-3xl p-10 flex flex-col items-center justify-center text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <i data-lucide="globe" class="w-12 h-12 mb-6 text-[#FF0000] group-hover:rotate-12 transition-transform"></i>
+                    <p class="text-[10px] uppercase font-bold tracking-widest">Глобальное <br>присутствие</p>
+                </div>
+
+                <div class="glass rounded-3xl p-10 flex flex-col justify-center" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 uppercase">Tech Stack</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[9px] border border-white/20 px-2 py-1 rounded">PYTHON</span>
+                        <span class="text-[9px] border border-white/20 px-2 py-1 rounded">NEXT.JS</span>
+                        <span class="text-[9px] border border-white/20 px-2 py-1 rounded">AIOGRAM</span>
+                        <span class="text-[9px] border border-white/20 px-2 py-1 rounded">DOCKER</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 glass rounded-3xl p-10 flex items-center justify-between group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="max-w-xl">
+                        <h3 class="text-2xl font-bold mb-4 uppercase italic">Smart Solutions</h3>
+                        <p class="text-gray-400 text-sm uppercase">Создание систем автоматизации, которые экономят до 40% ресурсов предприятия. Энергоэффективный и чистый код.</p>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-12 h-12 text-[#FF0000] opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-2 group-hover:-translate-y-2"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены -->
+    <section id="pricing" class="py-32 px-6 md:px-12">
+        <div class="container mx-auto">
+            <h2 class="font-title text-3xl uppercase mb-16 text-center tracking-tighter">Инвестируйте в <span class="text-[#FF0000]">Результат</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="glass p-10 rounded-3xl flex flex-col items-center text-center" data-aos="fade-right">
+                    <span class="text-[10px] text-gray-500 uppercase font-bold mb-6 tracking-widest">Automation</span>
+                    <div class="text-5xl font-bold mb-8 italic text-accent">от $500</div>
+                    <ul class="text-[10px] text-gray-400 space-y-4 mb-10 uppercase tracking-widest">
+                        <li>Простые скрипты</li>
+                        <li>Telegram боты (MVP)</li>
+                        <li>Парсинг данных</li>
+                        <li class="opacity-20">Сложный бэкенд</li>
+                    </ul>
+                    <button onclick="toggleModal()" class="w-full py-4 border border-white/10 hover:bg-white hover:text-black transition-all font-bold uppercase tracking-widest text-[10px]">Заказать</button>
+                </div>
+
+                <div class="glass p-12 rounded-3xl flex flex-col items-center text-center border-[#FF0000]/40 red-glow relative scale-105 bg-black z-10" data-aos="fade-up">
+                    <div class="absolute -top-4 bg-[#FF0000] px-6 py-1 text-[9px] font-bold uppercase tracking-widest">Top Pick</div>
+                    <span class="text-[10px] text-[#FF0000] uppercase font-bold mb-6 tracking-widest">Full Product</span>
+                    <div class="text-5xl font-bold mb-8 italic text-accent">от $1500</div>
+                    <ul class="text-[11px] text-white space-y-4 mb-10 uppercase tracking-[0.2em] font-bold">
+                        <li>Landing / Web App</li>
+                        <li>Архитектура БД</li>
+                        <li>TG Бот с Админ-панелью</li>
+                        <li>Поддержка 1 мес.</li>
+                    </ul>
+                    <button onclick="toggleModal()" class="w-full py-5 bg-[#FF0000] text-white font-black uppercase tracking-widest text-[11px] hover:shadow-[0_0_40px_rgba(255,0,0,0.4)] transition-all">Начать работу</button>
+                </div>
+
+                <div class="glass p-10 rounded-3xl flex flex-col items-center text-center" data-aos="fade-left">
+                    <span class="text-[10px] text-gray-500 uppercase font-bold mb-6 tracking-widest">AI Enterprise</span>
+                    <div class="text-5xl font-bold mb-8 italic text-accent">от $3000</div>
+                    <ul class="text-[10px] text-gray-400 space-y-4 mb-10 uppercase tracking-widest">
+                        <li>SaaS решения</li>
+                        <li>AI Интеграции</li>
+                        <li>Масштабируемые системы</li>
+                        <li>Обучение персонала</li>
+                    </ul>
+                    <button onclick="toggleModal()" class="w-full py-4 border border-white/10 hover:bg-white hover:text-black transition-all font-bold uppercase tracking-widest text-[10px]">Запросить</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer ПЛАШКИ (Как на втором скриншоте) -->
+    <footer class="py-20 border-t border-white/5 px-6 md:px-12">
+        <div class="container mx-auto grid md:grid-cols-3 gap-6 mb-20">
+            <div class="glass p-8 rounded-2xl flex items-center gap-6 group">
+                <i data-lucide="shield-check" class="text-[#FF0000] w-10 h-10 group-hover:scale-110 transition-transform"></i>
+                <div>
+                    <div class="text-xs font-black uppercase tracking-widest mb-1">Global Style Guide</div>
+                    <p class="text-[9px] text-gray-500 uppercase tracking-widest">Единый стандарт качества для каждого проекта.</p>
+                </div>
+            </div>
+            <div class="glass p-8 rounded-2xl flex items-center gap-6 group">
+                <i data-lucide="layers" class="text-[#FF0000] w-10 h-10 group-hover:scale-110 transition-transform"></i>
+                <div>
+                    <div class="text-xs font-black uppercase tracking-widest mb-1">Well Organized</div>
+                    <p class="text-[9px] text-gray-500 uppercase tracking-widest">Прозрачная структура кода и слоев.</p>
+                </div>
+            </div>
+            <div class="glass p-8 rounded-2xl flex items-center gap-6 group">
+                <i data-lucide="maximize" class="text-[#FF0000] w-10 h-10 group-hover:scale-110 transition-transform"></i>
+                <div>
+                    <div class="text-xs font-black uppercase tracking-widest mb-1">Fully Customizable</div>
+                    <p class="text-[9px] text-gray-500 uppercase tracking-widest">Гибкие настройки под любые задачи бизнеса.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center font-title text-[9px] text-gray-700 tracking-[0.6em] uppercase">
+            © 2024 DEVELITE ARCHITECTURE. CODE IS ART.
+        </div>
+    </footer>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-md items-center justify-center p-6">
+        <div class="glass max-w-md w-full p-10 rounded-3xl relative border-white/10 shadow-[0_0_60px_rgba(255,0,0,0.2)]" data-aos="zoom-in">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-500 hover:text-white transition">
+                <i data-lucide="x"></i>
+            </button>
+            <h2 class="font-title text-2xl uppercase mb-8 italic">Начать <span class="text-[#FF0000]">путь</span></h2>
+            <form class="space-y-6" onsubmit="event.preventDefault(); alert('Ваш запрос принят! Скоро свяжемся.'); toggleModal();">
+                <input type="text" required placeholder="ВАШЕ ИМЯ" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#FF0000] transition text-xs tracking-widest">
+                <input type="text" required placeholder="EMAIL / TG" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#FF0000] transition text-xs tracking-widest">
+                <textarea required placeholder="ОПИШИТЕ ЗАДАЧУ" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#FF0000] transition text-xs tracking-widest h-32"></textarea>
+                <button type="submit" class="w-full bg-[#FF0000] py-5 font-black uppercase tracking-[0.3em] text-[10px] shadow-lg">Отправить запрос</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация библиотек
+        lucide.createIcons();
+        AOS.init({ duration: 1000, once: true });
+
+        // Анимация цифр при появлении
+        function animateNumbers() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.innerText = Math.ceil(current) + (target === 98 || target === 100 ? '%' : '+');
+                        requestAnimationFrame(update);
+                    } else {
+                        stat.innerText = target + (target === 98 || target === 100 ? '%' : '+');
+                    }
+                };
+                update();
+            });
+        }
+
+        // Запуск анимации при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(document.querySelector('#home'));
+
+        // Управление модальным окном
+        function toggleModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        // Плавная работа шапки
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'bg-black/90');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('py-2', 'bg-black/90');
+                header.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
